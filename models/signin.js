@@ -1,60 +1,60 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-mongoose.connect('mongodb://127.0.0.1:27017/user_details');
-
-const userSchema = mongoose.Schema({
+const userSchema = mongoose.Schema(
+  {
     name: {
-        type: String,
-       
+      type: String,
     },
 
-    email: {   // login email
-        type: String,
-        required: true,
-        unique: true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    officialemail: {   // login email
-        type: String,
+
+    officialemail: {
+      type: String,
     },
 
     password: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
 
     github: {
-        type: String
+      type: String,
     },
 
     age: {
-        type: Number
+      type: Number,
     },
 
     bio: {
-        type: String
+      type: String,
     },
 
     location: {
-        type: String
+      type: String,
     },
 
     designation: {
-        type: String
+      type: String,
     },
 
     linkedin: {
-        type: String
+      type: String,
     },
 
     skills: {
-        type: [String],
-        default: []
+      type: [String],
+      default: [],
     },
 
     profilePic: {
-        type: String   // image URL / filename
-    }
-
-}, { timestamps: true });
+      type: String,
+    },
+  },
+  { timestamps: true }
+);
 
 module.exports = mongoose.model("User", userSchema);
